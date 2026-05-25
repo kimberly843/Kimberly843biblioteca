@@ -1,12 +1,17 @@
-﻿using sistema_de_informacion_bibliotecaria_sib;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.Data.SqlClient;
+using System.Data;
 
 namespace sistema_de_informacion_bibliotecaria_sib.Models
 {
     public class Libro
     {
+        [Key]
+        public int IdLibro { get; set; }
+
         [Required(ErrorMessage = "El título es obligatorio")]
         [Display(Name = "Título")]
         [StringLength(150)]
@@ -29,21 +34,14 @@ namespace sistema_de_informacion_bibliotecaria_sib.Models
         [Required(ErrorMessage = "El estado es obligatorio")]
         [Display(Name = "Estado")]
         [StringLength(20)]
-        public string Estado { get; set; } = "Disponible"; // Disponible, Prestado
+        public string Estado { get; set; } = "Disponible";
 
-        // Relación con Categoría
-        [Required(ErrorMessage = "Debe seleccionar una categoría")]
-        [ForeignKey("Categoria")]
         public int IdCategoria { get; set; }
-
         public Categoria? Categoria { get; set; }
 
-        // Relación con Préstamos
-        public ICollection<Prestamo> Prestamo { get; set; } = new List<Prestamo>();
+        public ICollection<Prestamo> Prestamos { get; set; } = new List<Prestamo>();
 
-        // 🔥 Propiedad calculada (no se guarda en BD)
         [NotMapped]
         public bool Disponible => Estado == "Disponible";
-
     }
 }
